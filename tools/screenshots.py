@@ -94,24 +94,33 @@ def below_text():
     return SIZE[0] // 2, int(SIZE[1] * .8)
 
 
-def menus(label, then):
-    """Shows the reading menus (they hide after 4 seconds), touches [label] and waits for [then]."""
-    for _ in range(4):
+def menus(then, *path):
+    """Shows the reading menus, touches each button of [path], then waits for [then].
+
+    The menus hide after 4 seconds, and finding a button can take longer: each round learns
+    where one more button is, and touches the ones already known without looking for them.
+    """
+    known = []
+    for _ in range(3 * len(path)):
         tap(below_text())
-        if at := find(label):
+        time.sleep(.6)
+        for at in known:
             tap(at)
+            time.sleep(.4)
+        if len(known) < len(path):
+            at = find(path[len(known)])
+            if not at:
+                time.sleep(5)  # the menus are hidden again after this
+                continue
+            known.append(at)
+            tap(at)
+        if len(known) == len(path):
             try:
                 return wait(then, 6)
             except TimeoutError:
-                # The menus went away while we were looking for the button: now we know where it is.
-                tap(below_text())
-                time.sleep(.6)
-                tap(at)
-                try:
-                    return wait(then, 6)
-                except TimeoutError:
-                    pass
-    raise TimeoutError(f"“{label}” did not open “{then}”")
+                continue
+        time.sleep(5)
+    raise TimeoutError(f"{' > '.join(path)} did not open “{then}”")
 
 
 def save(name, picture=None):
@@ -140,13 +149,13 @@ def reading():
 
 def contents():
     read()
-    menus("Sommaire", "Signets")
+    menus("Signets", "Sommaire")
     save("contents")
 
 
 def display():
     read()
-    menus("Affichage", "Thème")
+    menus("Thème", "Affichage")
     save("display")
 
 
@@ -159,9 +168,7 @@ def night():
 
 def replace():
     read(rule=("Passepartout", "Martin"))
-    menus("Plus", "Rechercher et remplacer")
-    tap(wait("Rechercher et remplacer"))
-    wait("Rechercher & remplacer")
+    menus("Rechercher & remplacer", "Plus", "Rechercher et remplacer")
     save("replace")
 
 
@@ -172,8 +179,8 @@ def prepare(apk):
         shell(f"settings put {s}")
     shell(f"cmd locale set-app-locales {APP} --user 0 --locales fr-FR", check=False)
     # A tidy status bar: same time, full battery, no notification.
-    for c in ("enter", "clock -e hhmm 1000", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true",
-              "network -e mobile hide", "notifications -e visible false"):
+    for c in ("enter", "clock -e hhmm 1000", "battery -e level 100 -e plugged false", "network -e mobile hide",
+              "notifications -e visible false"):
         shell(f"am broadcast -a com.android.systemui.demo -e command {c}")
 
 
