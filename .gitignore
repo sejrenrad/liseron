@@ -1,0 +1,19 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+
+# Working files and trials, never published
+.work/
+
+# Built apps: make them again with ./gradlew
+*.apk
+*.aab
+
+# Signing keys: never in the repository
+*.jks
+*.keystore
+keystore.pass
+keystore.properties

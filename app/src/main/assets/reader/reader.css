@@ -1,0 +1,14 @@
+html:not(.lp-ready) body { opacity: 0 !important; }
+
+mark.lp-hl { color: inherit !important; border-radius: 2px; padding: 0 !important; }
+mark.lp-c0 { background: rgba(255, 213, 0, .45) !important; }
+mark.lp-c1 { background: rgba(76, 201, 90, .40) !important; }
+mark.lp-c2 { background: rgba(66, 165, 245, .40) !important; }
+mark.lp-c3 { background: rgba(244, 98, 160, .40) !important; }
+mark.lp-ul { background: transparent !important; border-radius: 0; border-bottom: 2px solid; }
+mark.lp-ul.lp-c0 { border-bottom-color: #e6b800; }
+mark.lp-ul.lp-c1 { border-bottom-color: #3fae4c; }
+mark.lp-ul.lp-c2 { border-bottom-color: #2f8fe0; }
+mark.lp-ul.lp-c3 { border-bottom-color: #e2508f; }
+mark.lp-note { box-shadow: inset 0 -1px 0 currentColor; }
+mark.lp-search { background: rgba(255, 140, 0, .65) !important; color: inherit !important; }
