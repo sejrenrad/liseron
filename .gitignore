@@ -17,3 +17,10 @@ local.properties
 *.keystore
 keystore.pass
 keystore.properties
+
+# Made by tools/ (GitHub makes them again on every push)
+screenshots/
+screenshots-debug/
+_demo/
+_site/
+__pycache__/

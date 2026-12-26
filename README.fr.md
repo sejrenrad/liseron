@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.svg" width="120" alt="L'icône de Liseron : un livre ouvert avec un marque-page"></p>
+<p align="center"><img src="https://sejrenrad.github.io/liseron/icon.png" width="120" alt="L'icône de Liseron : un livre ouvert avec un marque-page"></p>
 
 <h1 align="center">Liseron</h1>
 
@@ -7,6 +7,18 @@
 Une liseuse EPUB pour Android, avec une bibliothèque secrète et de quoi remplacer des mots dans tout un livre.
 
 Pas de publicité, pas de compte, pas de pistage. L'appli ne demande pas l'accès à internet. Son interface est en français uniquement pour l'instant.
+
+**[Voir le site](https://sejrenrad.github.io/liseron/)**
+
+<p align="center">
+<img src="https://sejrenrad.github.io/liseron/screenshots/library.webp" width="190" alt="La bibliothèque">
+<img src="https://sejrenrad.github.io/liseron/screenshots/reading.webp" width="190" alt="Une page avec un surlignage">
+<img src="https://sejrenrad.github.io/liseron/screenshots/display.webp" width="190" alt="Les réglages d'affichage">
+<img src="https://sejrenrad.github.io/liseron/screenshots/night.webp" width="190" alt="Le thème nuit">
+<img src="https://sejrenrad.github.io/liseron/screenshots/contents.webp" width="190" alt="Le sommaire">
+<img src="https://sejrenrad.github.io/liseron/screenshots/replace.webp" width="190" alt="Rechercher et remplacer">
+<img src="https://sejrenrad.github.io/liseron/screenshots/book.webp" width="190" alt="La fiche d'un livre">
+</p>
 
 ## Ce qu'elle fait
 

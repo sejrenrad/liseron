@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.svg" width="120" alt="The Liseron icon: an open book with a bookmark"></p>
+<p align="center"><img src="https://sejrenrad.github.io/liseron/icon.png" width="120" alt="The Liseron icon: an open book with a bookmark"></p>
 
 <h1 align="center">Liseron</h1>
 
@@ -7,6 +7,18 @@
 An EPUB reader for Android, with a hidden library and a way to replace words throughout a book.
 
 No ads, no account, no tracking. The app does not ask for internet access. Its interface is in French only for now.
+
+**[See the website](https://sejrenrad.github.io/liseron/)**
+
+<p align="center">
+<img src="https://sejrenrad.github.io/liseron/screenshots/library.webp" width="190" alt="Library">
+<img src="https://sejrenrad.github.io/liseron/screenshots/reading.webp" width="190" alt="A page with a highlight">
+<img src="https://sejrenrad.github.io/liseron/screenshots/display.webp" width="190" alt="Display settings">
+<img src="https://sejrenrad.github.io/liseron/screenshots/night.webp" width="190" alt="Night theme">
+<img src="https://sejrenrad.github.io/liseron/screenshots/contents.webp" width="190" alt="Contents">
+<img src="https://sejrenrad.github.io/liseron/screenshots/replace.webp" width="190" alt="Find and replace">
+<img src="https://sejrenrad.github.io/liseron/screenshots/book.webp" width="190" alt="About a book">
+</p>
 
 ## What it does
 
