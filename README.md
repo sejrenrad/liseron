@@ -4,7 +4,7 @@
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
-An EPUB reader for Android, with a hidden library and a way to replace words throughout a book.
+A calm EPUB reader for Android: your books, a comfortable page, and nothing else asking for your attention.
 
 No ads, no account, no tracking. The app does not ask for internet access. Its interface is in French only for now.
 
@@ -16,8 +16,8 @@ No ads, no account, no tracking. The app does not ask for internet access. Its i
 <img src="https://sejrenrad.github.io/liseron/screenshots/display.webp" width="190" alt="Display settings">
 <img src="https://sejrenrad.github.io/liseron/screenshots/night.webp" width="190" alt="Night theme">
 <img src="https://sejrenrad.github.io/liseron/screenshots/contents.webp" width="190" alt="Contents">
-<img src="https://sejrenrad.github.io/liseron/screenshots/replace.webp" width="190" alt="Find and replace">
 <img src="https://sejrenrad.github.io/liseron/screenshots/book.webp" width="190" alt="About a book">
+<img src="https://sejrenrad.github.io/liseron/screenshots/replace.webp" width="190" alt="Find and replace">
 </p>
 
 ## What it does
@@ -25,14 +25,13 @@ No ads, no account, no tracking. The app does not ask for internet access. Its i
 - **Comfortable reading**: pages that follow the finger or scrolling text, four themes, and a choice of size, font, margins and line spacing.
 - **Finding your way**: contents, search, bookmarks, highlights and notes, footnotes in a bubble.
 - **Your library**: sorted by author, series or favourites, and filled by scanning the folders you choose. It can also tidy your EPUB files into one folder.
-- **Hidden library**: chosen books disappear from everywhere else, behind a pattern, a password, or the phone's own lock.
-- **Find and replace**: turn “John” into “Martin” in the whole book. The original is kept, and a modified EPUB can be exported.
+- **Small extras**: change a name throughout a book without touching the original, or put a lock on some books when the phone is shared.
 
 ## Your data
 
 Books, notes and settings stay on the phone. Android's “all files access” is optional: it is only needed to scan the Download folder or the whole storage.
 
-The hidden library hides books from view, but does not encrypt them. The file you imported also stays where it was on the phone.
+Locked books are out of sight, but not encrypted, and the file you imported stays where it was on the phone.
 
 ## Install it on a phone
 

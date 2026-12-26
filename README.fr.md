@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Français</b></p>
 
-Une liseuse EPUB pour Android, avec une bibliothèque secrète et de quoi remplacer des mots dans tout un livre.
+Une liseuse EPUB tranquille pour Android : vos livres, une page confortable, et rien d'autre qui réclame votre attention.
 
 Pas de publicité, pas de compte, pas de pistage. L'appli ne demande pas l'accès à internet. Son interface est en français uniquement pour l'instant.
 
@@ -16,8 +16,8 @@ Pas de publicité, pas de compte, pas de pistage. L'appli ne demande pas l'accè
 <img src="https://sejrenrad.github.io/liseron/screenshots/display.webp" width="190" alt="Les réglages d'affichage">
 <img src="https://sejrenrad.github.io/liseron/screenshots/night.webp" width="190" alt="Le thème nuit">
 <img src="https://sejrenrad.github.io/liseron/screenshots/contents.webp" width="190" alt="Le sommaire">
-<img src="https://sejrenrad.github.io/liseron/screenshots/replace.webp" width="190" alt="Rechercher et remplacer">
 <img src="https://sejrenrad.github.io/liseron/screenshots/book.webp" width="190" alt="La fiche d'un livre">
+<img src="https://sejrenrad.github.io/liseron/screenshots/replace.webp" width="190" alt="Rechercher et remplacer">
 </p>
 
 ## Ce qu'elle fait
@@ -25,14 +25,13 @@ Pas de publicité, pas de compte, pas de pistage. L'appli ne demande pas l'accè
 - **Une lecture confortable** : des pages qui suivent le doigt ou un texte qui défile, quatre thèmes, et le choix de la taille, de la police, des marges et de l'interligne.
 - **Se repérer** : sommaire, recherche, signets, surlignages et notes, notes de bas de page en bulle.
 - **Votre bibliothèque** : classée par auteur, série ou favoris, et remplie en analysant les dossiers que vous choisissez. Elle peut aussi ranger vos fichiers EPUB dans un seul dossier.
-- **Bibliothèque secrète** : les livres choisis disparaissent partout ailleurs, derrière un schéma, un mot de passe ou le verrouillage du téléphone.
-- **Rechercher et remplacer** : « John » devient « Martin » dans tout le livre. L'original est gardé, et on peut exporter un EPUB modifié.
+- **Des petits plus** : changer un prénom dans tout un livre sans toucher à l'original, ou verrouiller certains livres quand le téléphone est partagé.
 
 ## Vos données
 
 Les livres, les notes et les réglages restent sur le téléphone. L'« accès à tous les fichiers » d'Android est facultatif : il ne sert qu'à analyser le dossier Téléchargements ou tout le stockage.
 
-La bibliothèque secrète cache les livres, mais ne les chiffre pas. Le fichier importé reste aussi à sa place sur le téléphone.
+Les livres verrouillés ne sont plus visibles, mais ils ne sont pas chiffrés, et le fichier importé reste à sa place sur le téléphone.
 
 ## L'installer sur un téléphone
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Liseron · an EPUB reader that keeps your secrets</title>
-<meta name="description" content="An EPUB reader for Android, with a hidden library and a way to replace words throughout a book. No ads, no account, no internet access.">
+<title>Liseron · a calm EPUB reader for Android</title>
+<meta name="description" content="A calm EPUB reader for Android. Comfortable pages, highlights and notes, no ads, no account, no internet access.">
 <meta property="og:title" content="Liseron">
-<meta property="og:description" content="An EPUB reader for Android, with a hidden library and a way to replace words throughout a book.">
+<meta property="og:description" content="A calm EPUB reader for Android. Comfortable pages, highlights and notes, no ads, no account.">
 <meta property="og:image" content="https://sejrenrad.github.io/liseron/icon.png">
 <meta name="theme-color" content="#37474F">
 <link rel="icon" href="icon.svg">
@@ -59,7 +59,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 <div class="say">
 <img class="icon" src="icon.svg" width="96" height="96" alt="">
 <h1>Liseron</h1>
-<p class="pitch" data-fr="Une liseuse EPUB pour Android, qui sait cacher des livres et changer des mots.">An EPUB reader for Android that can hide books and change words.</p>
+<p class="pitch" data-fr="Une liseuse EPUB tranquille pour Android. Vos livres, une page confortable, et rien d'autre.">A calm EPUB reader for Android. Your books, a comfortable page, and nothing else.</p>
 <a class="btn" data-get href="https://github.com/sejrenrad/liseron#install-it-on-a-phone" data-fr="L'obtenir sur GitHub">Get it on GitHub</a>
 <p class="note" data-fr="Android 8 ou plus récent. Sans publicité, sans compte, sans accès à internet.">Android 8 or later. No ads, no account, no internet access. The app itself is in French.</p>
 </div>
@@ -68,18 +68,6 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 </div></header>
 <main>
 <section class="first in">
-<h2 data-fr="Et si Passepartout s'appelait Martin ?">What if Passepartout were called Martin?</h2>
-<p data-fr="Liseron remplace un mot dans tout un livre, y compris dans le sommaire et la recherche. Le fichier d'origine ne change pas. Essayez sur ce passage de Jules Verne.">Liseron replaces a word throughout a book, including its contents and its search. The original file does not change. Try it on this passage by Jules Verne.</p>
-<div class="try">
-<div>
-<label><span data-fr="Rechercher">Find</span><input id="find" autocomplete="off" spellcheck="false" value="Passepartout"></label>
-<label><span data-fr="Remplacer par">Replace with</span><input id="by" autocomplete="off" spellcheck="false" value="Martin"></label>
-<p class="note" id="count" role="status"></p>
-</div>
-<div class="book" id="text"></div>
-</div>
-</section>
-<section class="in">
 <h2 data-fr="Dans l'appli">Inside the app</h2>
 <div class="shots" tabindex="0" role="region" aria-label="Screenshots">
 <figure><img src="screenshots/library.webp" width="540" height="1200" alt=""><figcaption data-fr="La bibliothèque">Library</figcaption></figure>
@@ -87,13 +75,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 <figure><img src="screenshots/display.webp" width="540" height="1200" alt=""><figcaption data-fr="Les réglages d'affichage">Display settings</figcaption></figure>
 <figure><img src="screenshots/night.webp" width="540" height="1200" alt=""><figcaption data-fr="Le thème nuit">Night theme</figcaption></figure>
 <figure><img src="screenshots/contents.webp" width="540" height="1200" alt=""><figcaption data-fr="Le sommaire">Contents</figcaption></figure>
-<figure><img src="screenshots/replace.webp" width="540" height="1200" alt=""><figcaption data-fr="Rechercher et remplacer">Find and replace</figcaption></figure>
 </div>
-</section>
-<section class="in">
-<h2 data-fr="Une bibliothèque dans la bibliothèque">A library inside the library</h2>
-<p data-fr="Certains livres ne regardent que vous. Ils disparaissent de l'appli et attendent derrière un schéma, un mot de passe ou le verrouillage du téléphone. Aucun menu n'en parle, et les captures d'écran y sont bloquées : il n'y en a donc pas ici.">Some books are nobody else's business. They vanish from the app and wait behind a pattern, a password or the phone's own lock. No menu mentions them, and screenshots are blocked there, so this page has none to show.</p>
-<p class="note" data-fr="Les livres sont cachés, pas chiffrés, et le fichier importé reste à sa place sur le téléphone.">Books are hidden, not encrypted, and the file you imported stays where it was on the phone.</p>
 </section>
 <section class="in">
 <h2 data-fr="Pour lire tranquillement">Made for quiet reading</h2>
@@ -102,6 +84,18 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 <p><b data-fr="De quoi annoter">Room for your notes</b><span data-fr="Surlignages en quatre couleurs, notes et signets, réunis à côté du sommaire.">Highlights in four colours, notes and bookmarks, all gathered next to the contents.</span></p>
 <p><b data-fr="Vos dossiers, bien rangés">Your folders, kept tidy</b><span data-fr="Liseron trouve les EPUB dans les dossiers que vous choisissez, et peut les réunir dans un seul.">Liseron finds the EPUB files in the folders you choose, and can gather them into one.</span></p>
 <p><b data-fr="Tout reste sur le téléphone">Everything stays on the phone</b><span data-fr="L'appli ne demande pas l'accès à internet : vos livres et vos notes n'en sortent que si vous les partagez.">The app does not ask for internet access: your books and notes only leave it if you share them.</span></p>
+</div>
+</section>
+<section class="in">
+<h2 data-fr="Et si Passepartout s'appelait Martin ?">What if Passepartout were called Martin?</h2>
+<p data-fr="Un petit plus pour s'amuser : Liseron peut changer un prénom dans toute l'histoire, sans toucher au fichier d'origine. Essayez sur ce passage de Jules Verne.">A small extra, for fun: Liseron can change a name throughout a story, without touching the original file. Try it on this passage by Jules Verne.</p>
+<div class="try">
+<div>
+<label><span data-fr="Rechercher">Find</span><input id="find" autocomplete="off" spellcheck="false" value="Passepartout"></label>
+<label><span data-fr="Remplacer par">Replace with</span><input id="by" autocomplete="off" spellcheck="false" value="Martin"></label>
+<p class="note" id="count" role="status"></p>
+</div>
+<div class="book" id="text"></div>
 </div>
 </section>
 </main>

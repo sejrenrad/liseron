@@ -19,19 +19,6 @@ The app is in French only for now: the names in quotes are the ones shown on scr
 - **Selection**: a floating bar to copy, share, search, highlight in colour, underline or add a note.
 - Footnotes open in a bubble, the Back button returns after a jump (link, contents, search), and pictures can be zoomed.
 
-## Hidden library
-
-- **Open it**: side menu (☰), then hold “Liseron” for about 1.5 seconds. No menu entry and no setting mentions it.
-  The first time, the app offers to create the lock.
-- **Same interface** as the library, with a tinted bar and a padlock to tell them apart.
-- **Hide a book**: long-press a book to open its page, then hold the cover for 2 seconds.
-  The app asks for the lock, then the book disappears without any message.
-- Inside: import directly, put a book back in the library (“Remettre dans la bibliothèque”), change or remove the lock,
-  and lock and leave (“Verrouiller et quitter”).
-- **Locks**: a pattern, a password or PIN, or the phone's own lock (fingerprint, face, code).
-- The unlock screens say nothing about what they open, screenshots are blocked, and the space locks again when you leave it
-  or after 10 seconds in the background.
-
 ## Folders and access to files
 
 “Paramètres › Dossiers analysés” adds folders to scan with the Android picker. The picker refuses the root of the storage and the
@@ -49,3 +36,18 @@ again if one of its files cannot be moved.
 ⋮ › “Rechercher et remplacer”, or select a word › ⋮ › “Remplacer partout”.
 Options: whole word, match case, adapt the case. The book file is not changed: replacements apply to the text, the contents and the
 search. You can also export a modified EPUB, or apply the changes for good to the copy kept by the app.
+
+## Private library
+
+Some books can be kept apart behind a lock, for example on a phone or tablet that several people use.
+
+- **Open it**: side menu (☰), then hold “Liseron” for about 1.5 seconds.
+  The first time, the app offers to create the lock.
+- **Same interface** as the library, with a tinted bar and a padlock to tell them apart.
+- **Put a book there**: long-press a book to open its page, then hold the cover for 2 seconds.
+  The app asks for the lock, then the book leaves the main library.
+- Inside: import directly, put a book back in the library (“Remettre dans la bibliothèque”), change or remove the lock,
+  and lock and leave (“Verrouiller et quitter”).
+- **Locks**: a pattern, a password or PIN, or the phone's own lock (fingerprint, face, code).
+- Screenshots are blocked, and the space locks again when you leave it
+  or after 10 seconds in the background.

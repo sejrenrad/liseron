@@ -22,7 +22,7 @@ The screenshots are not in the repository. GitHub installs the app on an Android
 - `tools/demo_library.py`: the demo books, all in the public domain, and their covers.
 - `tools/site.sh`: puts the website together from `site/` and the screenshots.
 
-The hidden library has no picture, because the app blocks screenshots there.
+The private library has no picture, because the app blocks screenshots there.
 
 ## What is where
 
@@ -32,7 +32,7 @@ The app is written in Kotlin with Jetpack Compose. A WebView shows the book, rea
 |---|---|
 | `app/src/main/java/app/liseron/epub/` | reads EPUB files, replaces words, exports |
 | `app/src/main/java/app/liseron/data/` | library, settings, access to folders |
-| `app/src/main/java/app/liseron/security/` | lock of the hidden library |
+| `app/src/main/java/app/liseron/security/` | lock of the private library |
 | `app/src/main/java/app/liseron/ui/` | screens |
 | `app/src/main/assets/reader/` | pages, gestures and selection inside the WebView |
 | `app/src/test/` | tests of the EPUB code |

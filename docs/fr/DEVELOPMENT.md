@@ -22,7 +22,7 @@ Les captures ne sont pas dans le dépôt. GitHub installe l'appli sur un émulat
 - `tools/demo_library.py` : les livres de démonstration, tous dans le domaine public, et leurs couvertures.
 - `tools/site.sh` : assemble le site à partir de `site/` et des captures.
 
-La bibliothèque secrète n'a pas d'image, car l'appli y bloque les captures d'écran.
+La bibliothèque privée n'a pas d'image, car l'appli y bloque les captures d'écran.
 
 ## Où se trouve quoi
 
@@ -32,7 +32,7 @@ L'appli est écrite en Kotlin avec Jetpack Compose. Une WebView affiche le livre
 |---|---|
 | `app/src/main/java/app/liseron/epub/` | lecture des EPUB, remplacement de mots, export |
 | `app/src/main/java/app/liseron/data/` | bibliothèque, réglages, accès aux dossiers |
-| `app/src/main/java/app/liseron/security/` | verrou de la bibliothèque secrète |
+| `app/src/main/java/app/liseron/security/` | verrou de la bibliothèque privée |
 | `app/src/main/java/app/liseron/ui/` | écrans |
 | `app/src/main/assets/reader/` | pages, gestes et sélection dans la WebView |
 | `app/src/test/` | tests du code EPUB |
