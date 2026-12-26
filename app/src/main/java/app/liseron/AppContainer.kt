@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import app.liseron.data.LibraryRepository
 import app.liseron.data.SettingsRepository
+import app.liseron.data.StatsRepository
 import app.liseron.security.LockManager
 import kotlinx.coroutines.flow.MutableSharedFlow
 
@@ -11,11 +12,18 @@ class AppContainer(private val context: Context) {
     val library = LibraryRepository(context)
     val settings = SettingsRepository(context)
     val lock = LockManager(context)
+    val stats = StatsRepository(context)
 
     /** Volume key presses forwarded to the reader: true = next page, false = previous. */
     val pageKeys = MutableSharedFlow<Boolean>(extraBufferCapacity = 4)
 
     @Volatile var readerActive = false
+
+    /** Removes a book with everything the app knows about it. */
+    fun delete(bookId: String) {
+        library.delete(bookId)
+        stats.remove(bookId)
+    }
 
     /** Scans [folders] (all analysed folders by default), moving the found EPUBs if automatic organizing is on. */
     fun scan(folders: List<String> = settings.app.value.folders) {

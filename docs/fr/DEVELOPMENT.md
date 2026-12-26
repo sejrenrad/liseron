@@ -1,8 +1,8 @@
-# La construire et la tester
+# La construire, la tester, la publier
 
 [English](../DEVELOPMENT.md) · **Français** · [Retour au README](../../README.fr.md)
 
-À chaque envoi sur `main`, GitHub Actions ([`build.yml`](../../.github/workflows/build.yml)) lance les tests, construit un APK d'essai, conservé avec l'exécution, prend les captures d'écran et met le site à jour.
+À chaque envoi sur `main`, GitHub Actions ([`build.yml`](../../.github/workflows/build.yml)) lance les tests, construit l'APK, prend les captures d'écran, publie les nouvelles versions et met le site à jour.
 
 Pour faire la même chose sur sa machine, il faut un JDK 17 ou plus récent et le SDK Android, dont le chemin est donné par `ANDROID_HOME` ou par `local.properties` (`sdk.dir=…`). Gradle télécharge les parties manquantes du SDK si ses licences ont été acceptées.
 
@@ -12,7 +12,13 @@ Pour faire la même chose sur sa machine, il faut un JDK 17 ou plus récent et l
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Chaque APK est signé avec la clé de débogage de la machine qui l'a construit, même en `release`. Android refuse une mise à jour signée avec une autre clé : un APK venu de GitHub ne s'installe donc pas par-dessus un APK construit chez soi. Il faudra une clé permanente avant de publier une première version. Ne la mettez jamais dans le dépôt.
+Un APK construit chez soi porte la clé de débogage : Android refuse de l'installer par-dessus celui qui est publié.
+
+## La publier
+
+La version est dans `version.properties`. Augmentez les deux numéros et envoyez sur `main` : si les tests passent, GitHub signe l'APK et le publie dans les Releases. Une version déjà publiée n'est pas touchée.
+
+Il faut deux secrets dans le dépôt : `SIGNING_KEY` (`base64 -w0 signing/liseron.keystore`) et `SIGNING_KEY_PASSWORD` (le contenu de `signing/keystore.pass`). Sans eux, seul un APK d'essai est construit. Gardez une copie du dossier `signing/` et ne le publiez jamais : les mises à jour doivent être signées avec la même clé.
 
 ## Les captures et le site
 

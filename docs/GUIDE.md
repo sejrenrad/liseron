@@ -19,6 +19,14 @@ The app is in French only for now: the names in quotes are the ones shown on scr
 - **Selection**: a floating bar to copy, share, search, highlight in colour, underline or add a note.
 - Footnotes open in a bubble, the Back button returns after a jump (link, contents, search), and pictures can be zoomed.
 
+## Statistics
+
+Side menu (☰) › “Statistiques”: the reading time of each day of the week, with one colour per book, then the details day by day and the finished books (“Lu en 3 jours”). The arrows show the other weeks. The page of a book also shows its reading time.
+
+- Time only counts while the book is on screen, and stops after 5 minutes without turning a page or touching the screen.
+- Counting starts with version 1.1.0: the number of days is not shown for books started before.
+- Deleting a book also deletes its reading time.
+
 ## Folders and access to files
 
 “Paramètres › Dossiers analysés” adds folders to scan with the Android picker. The picker refuses the root of the storage and the

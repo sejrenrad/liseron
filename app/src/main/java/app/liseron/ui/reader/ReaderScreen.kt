@@ -105,6 +105,7 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.liseron.AppContainer
 import app.liseron.ui.lock.LockGate
@@ -194,6 +195,12 @@ fun ReaderScreen(vm: ReaderViewModel, container: AppContainer, onBack: () -> Uni
         window?.let { it.attributes = it.attributes.apply {
             screenBrightness = if (settings.brightness < 0) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE else settings.brightness.coerceIn(0.01f, 1f)
         } }
+    }
+
+    // Reading time only counts while the book is on screen.
+    LifecycleResumeEffect(vm) {
+        vm.onShown()
+        onPauseOrDispose { vm.onLeft() }
     }
 
     // ---- volume keys & events

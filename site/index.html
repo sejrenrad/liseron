@@ -48,6 +48,7 @@ section.in>p{max-width:64ch;margin:14px 0 0}
 .shots figcaption{font-size:16px;color:var(--soft);margin-top:8px}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:26px 56px;margin-top:28px}
 .why p{margin:0}.why b{display:block;font-size:19px;font-weight:600}
+.steps{margin:24px 0 0;padding-left:1.3em;max-width:68ch}.steps li{margin:10px 0;padding-left:6px}
 footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font-size:16px;color:var(--soft)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.phone{display:none}.say{padding-bottom:56px}section.in{padding-top:64px}.try,.why{grid-template-columns:minmax(0,1fr)}.book{font-size:19px}}
 </style>
@@ -60,7 +61,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 <img class="icon" src="icon.svg" width="96" height="96" alt="">
 <h1>Liseron</h1>
 <p class="pitch" data-fr="Une liseuse EPUB tranquille pour Android. Vos livres, une page confortable, et rien d'autre.">A calm EPUB reader for Android. Your books, a comfortable page, and nothing else.</p>
-<a class="btn" data-get href="https://github.com/sejrenrad/liseron#install-it-on-a-phone" data-fr="L'obtenir sur GitHub">Get it on GitHub</a>
+<a class="btn" href="https://github.com/sejrenrad/liseron/releases/latest/download/Liseron.apk" data-fr="Télécharger pour Android">Download for Android</a>
 <p class="note" data-fr="Android 8 ou plus récent. Sans publicité, sans compte, sans accès à internet.">Android 8 or later. No ads, no account, no internet access. The app itself is in French.</p>
 </div>
 <div class="phone"><img src="screenshots/reading.webp" width="540" height="1200" alt="A page of Around the World in Eighty Days, with a highlighted sentence" data-alt="Une page du Tour du monde en quatre-vingts jours, avec une phrase surlignée"></div>
@@ -74,6 +75,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 <figure><img src="screenshots/book.webp" width="540" height="1200" alt=""><figcaption data-fr="La fiche d'un livre">About a book</figcaption></figure>
 <figure><img src="screenshots/display.webp" width="540" height="1200" alt=""><figcaption data-fr="Les réglages d'affichage">Display settings</figcaption></figure>
 <figure><img src="screenshots/night.webp" width="540" height="1200" alt=""><figcaption data-fr="Le thème nuit">Night theme</figcaption></figure>
+<figure><img src="screenshots/stats.webp" width="540" height="1200" alt=""><figcaption data-fr="Les statistiques">Statistics</figcaption></figure>
 <figure><img src="screenshots/contents.webp" width="540" height="1200" alt=""><figcaption data-fr="Le sommaire">Contents</figcaption></figure>
 </div>
 </section>
@@ -83,6 +85,7 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 <p><b data-fr="La page suit le doigt">The page follows your finger</b><span data-fr="Ou le texte défile, si vous préférez. Quatre thèmes, et le choix de la taille, de la police, des marges et de l'interligne.">Or the text scrolls, if you prefer. Four themes, and a choice of size, font, margins and line spacing.</span></p>
 <p><b data-fr="De quoi annoter">Room for your notes</b><span data-fr="Surlignages en quatre couleurs, notes et signets, réunis à côté du sommaire.">Highlights in four colours, notes and bookmarks, all gathered next to the contents.</span></p>
 <p><b data-fr="Vos dossiers, bien rangés">Your folders, kept tidy</b><span data-fr="Liseron trouve les EPUB dans les dossiers que vous choisissez, et peut les réunir dans un seul.">Liseron finds the EPUB files in the folders you choose, and can gather them into one.</span></p>
+<p><b data-fr="Votre semaine de lecture">Your week of reading</b><span data-fr="Le temps passé sur chaque livre, jour par jour, et le nombre de jours qu'il vous a fallu pour le finir.">The time spent on each book, day by day, and how many days it took you to finish it.</span></p>
 <p><b data-fr="Tout reste sur le téléphone">Everything stays on the phone</b><span data-fr="L'appli ne demande pas l'accès à internet : vos livres et vos notes n'en sortent que si vous les partagez.">The app does not ask for internet access: your books and notes only leave it if you share them.</span></p>
 </div>
 </section>
@@ -97,6 +100,15 @@ footer{margin-top:84px;border-top:1px solid var(--line);padding:26px 0 48px;font
 </div>
 <div class="book" id="text"></div>
 </div>
+</section>
+<section class="in">
+<h2 data-fr="L'installer sur un téléphone">Install it on a phone</h2>
+<ol class="steps">
+<li data-fr="Sur le téléphone, téléchargez Liseron.apk avec le bouton du haut, puis ouvrez-le.">On your phone, download Liseron.apk with the button at the top, then open it.</li>
+<li data-fr="Android demande une fois l'autorisation d'installer des applis depuis cette source : acceptez, puis revenez en arrière.">Android asks once for permission to install apps from this source: allow it, then go back.</li>
+<li data-fr="Touchez « Installer ». Si Play Protect dit que le développeur est inconnu, c'est normal pour une appli hors du Play Store.">Tap “Install”. If Play Protect says the developer is unknown, that is normal for an app that does not come from the Play Store.</li>
+</ol>
+<p class="note" data-fr="Une nouvelle version s'installe par-dessus l'ancienne et garde vos livres, vos notes et vos réglages.">A newer version installs over the old one and keeps your books, notes and settings.</p>
 </section>
 </main>
 <footer><div class="in"><a href="https://github.com/sejrenrad/liseron" data-fr="Code source et guide">Source code and guide</a></div></footer>
@@ -131,7 +143,6 @@ const show = l => {
   T.forEach(([e, en, fr]) => { e.textContent = l === 'fr' ? fr : en; });
   A.forEach(([e, en, fr]) => { e.alt = l === 'fr' ? fr : en; });
   all('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
-  $('[data-get]').href = 'https://github.com/sejrenrad/liseron' + (l === 'fr' ? '/blob/main/README.fr.md#linstaller-sur-un-téléphone' : '#install-it-on-a-phone');
   replace();
 };
 all('[data-l]').forEach(b => b.addEventListener('click', () => show(b.dataset.l)));

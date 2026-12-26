@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
@@ -103,6 +104,7 @@ import androidx.compose.foundation.layout.Box
 import app.liseron.AppContainer
 import app.liseron.persistFolderAccess
 import app.liseron.ui.secretLongPress
+import app.liseron.ui.stats.readingSummary
 import app.liseron.data.Book
 import app.liseron.data.ReadStatus
 import app.liseron.data.SortOrder
@@ -127,6 +129,7 @@ fun LibraryScreen(
     onOpenBook: (String) -> Unit,
     onOpenHidden: () -> Unit,
     onSettings: () -> Unit,
+    onStats: () -> Unit,
     /** Secret gesture on a cover: move the book to the hidden library (after unlocking). */
     onHideBook: (String) -> Unit,
     onChangeLock: () -> Unit,
@@ -363,6 +366,11 @@ fun LibraryScreen(
                 }
                 HorizontalDivider(Modifier.padding(vertical = 8.dp, horizontal = 28.dp))
                 NavigationDrawerItem(
+                    icon = { Icon(Icons.Filled.BarChart, null) }, label = { Text("Statistiques") }, selected = false,
+                    onClick = { scope.launch { drawer.close() }; onStats() },
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                )
+                NavigationDrawerItem(
                     icon = { Icon(Icons.Filled.Settings, null) }, label = { Text("Paramètres") }, selected = false,
                     onClick = { scope.launch { drawer.close() }; onSettings() },
                     modifier = Modifier.padding(horizontal = 12.dp),
@@ -382,7 +390,7 @@ fun LibraryScreen(
             onRead = { details = null; onOpenBook(book.id) },
             onUnhide = { repo.update(book.id) { it.copy(hidden = false) }; details = null },
             onSecretHide = { details = null; onHideBook(book.id) },
-            onDelete = { repo.delete(book.id); details = null },
+            onDelete = { container.delete(book.id); details = null },
         )
     }
 
@@ -488,6 +496,8 @@ private fun BookDetailsSheet(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text("%.0f %% lu".format(book.progress * 100), style = MaterialTheme.typography.bodySmall)
+                    val log by container.stats.log.collectAsState()
+                    readingSummary(book, log)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     Text("%.1f Mo · ajouté le %s".format(book.fileSize / 1_048_576.0, DateFormat.getDateInstance().format(Date(book.addedAt))),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     book.publisher?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -508,9 +518,9 @@ private fun BookDetailsSheet(
                     FilterChip(selected = book.status == st, label = { Text(label) }, onClick = {
                         repo.update(book.id) {
                             when (st) {
-                                ReadStatus.FINISHED -> it.copy(status = st, progress = 1f)
-                                ReadStatus.UNREAD -> it.copy(status = st, progress = 0f, position = app.liseron.data.ReadingPosition())
-                                else -> it.copy(status = st)
+                                ReadStatus.FINISHED -> it.finished(System.currentTimeMillis()).copy(progress = 1f)
+                                ReadStatus.UNREAD -> it.copy(status = st, progress = 0f, position = app.liseron.data.ReadingPosition(), startedAt = null, finishedAt = null)
+                                ReadStatus.READING -> it.started(System.currentTimeMillis()).copy(status = st, finishedAt = null)
                             }
                         }
                     })
@@ -527,7 +537,7 @@ private fun BookDetailsSheet(
             )
             ListItem(
                 headlineContent = { Text("Supprimer", color = MaterialTheme.colorScheme.error) },
-                supportingContent = { Text("Retire le livre, sa progression et ses notes de l'application") },
+                supportingContent = { Text("Retire le livre, sa progression, ses notes et son temps de lecture de l'application") },
                 leadingContent = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.error) },
                 modifier = Modifier.clickable { confirmDelete = true },
             )

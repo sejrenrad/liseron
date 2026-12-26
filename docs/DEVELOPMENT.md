@@ -1,8 +1,8 @@
-# Build it and test it
+# Build it, test it, release it
 
 **English** · [Français](fr/DEVELOPMENT.md) · [Back to the README](../README.md)
 
-On every push to `main`, GitHub Actions ([`build.yml`](../.github/workflows/build.yml)) runs the tests, builds a test APK, kept with the run, takes the screenshots and updates the website.
+On every push to `main`, GitHub Actions ([`build.yml`](../.github/workflows/build.yml)) runs the tests, builds the APK, takes the screenshots, releases new versions and updates the website.
 
 To do the same on your own machine, you need a JDK 17 or later and the Android SDK, with its path in `ANDROID_HOME` or in `local.properties` (`sdk.dir=…`). Gradle downloads the missing parts of the SDK if its licences have been accepted.
 
@@ -12,7 +12,13 @@ To do the same on your own machine, you need a JDK 17 or later and the Android S
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Every APK is signed with the debug key of the machine that built it, even in `release`. Android refuses an update signed with another key, so an APK from GitHub does not install over one built at home. A permanent key is needed before publishing a first version. Never put it in the repository.
+An APK built at home has the debug key: Android refuses to install it over the released one.
+
+## Release it
+
+The version is in `version.properties`. Raise both numbers and push to `main`: if the tests pass, GitHub signs the APK and publishes it under Releases. A version that is already released is left alone.
+
+The workflow needs two repository secrets: `SIGNING_KEY` (`base64 -w0 signing/liseron.keystore`) and `SIGNING_KEY_PASSWORD` (the content of `signing/keystore.pass`). Without them, it only builds a test APK. Keep a copy of the `signing/` folder and never publish it: updates must be signed with the same key.
 
 ## The screenshots and the website
 

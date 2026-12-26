@@ -4,7 +4,7 @@ Only "Le Tour du monde en quatre-vingts jours" has its full text, the others are
 The result has the layout of the app's private folder, so it can be copied there as is.
 Needs rsvg-convert (librsvg2-bin) and the EB Garamond font.
 """
-import hashlib, html, io, json, math, re, shutil, subprocess, zipfile
+import datetime, hashlib, html, io, json, math, re, shutil, subprocess, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -96,6 +96,21 @@ def epub(title, author, number, png, chaps):
     return buf.getvalue()
 
 
+def last_week(books):
+    """Reading times of the whole last week (the current one may have just begun), in minutes by book and day."""
+    today = datetime.date.today()
+    monday = today - datetime.timedelta(days=today.weekday() + 7)
+    minutes = {0: (40, 0, 25, 55, 0, 95, 70), 1: (75, 50, 90, 0, 0, 0, 0), 3: (0, 0, 0, 35, 45, 60, 0), 7: (0, 0, 0, 0, 20, 0, 40)}
+    days = {}
+    for d in range(7):
+        day = {books[i]["id"]: m[d] * 60_000 for i, m in minutes.items() if m[d]}
+        days[str(monday + datetime.timedelta(days=d))] = day
+    # The second book was read from Monday to Wednesday.
+    noon = lambda d: int(datetime.datetime.combine(monday + datetime.timedelta(days=d), datetime.time(12)).timestamp() * 1000)
+    books[1].update(startedAt=noon(0), finishedAt=noon(2))
+    return dict(days=days)
+
+
 def build(out: Path, theme="DAY", rule=None):
     """Writes files/ and shared_prefs/ in [out]. [rule] is a (find, replace) pair for the opened book."""
     shutil.rmtree(out, ignore_errors=True)
@@ -127,6 +142,7 @@ def build(out: Path, theme="DAY", rule=None):
                 note = dict(id="demo", chapter=0, start=start, end=start + len(text), text=text, color=0, chapterTitle=chaps[0][0])
                 (out / f"files/annotations/{id_}.json").write_text(json.dumps(dict(highlights=[note])), encoding="utf-8")
         books.append(book)
+    (out / "files/stats.json").write_text(json.dumps(last_week(books)), encoding="utf-8")
     (out / "files/library.json").write_text(json.dumps(dict(books=books), ensure_ascii=False), encoding="utf-8")
     prefs = dict(app=dict(appTheme="LIGHT", scanOnStart=False), reader=dict(theme=theme, font="SERIF", textAlign="JUSTIFY", textSize=110))
     (out / "shared_prefs/settings.xml").write_text("<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>" + "".join(

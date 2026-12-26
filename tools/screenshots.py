@@ -166,6 +166,20 @@ def night():
     save("night", screen())
 
 
+def stats():
+    start()
+    tap(wait("Menu"))
+    tap(wait("Statistiques"))
+    tap(wait("Semaine précédente"))
+    wait("Jour par jour")
+    save("stats")
+    # The finished books are further down: check them without taking a picture.
+    x, y = SIZE[0] // 2, SIZE[1]
+    for _ in range(3):
+        shell(f"input swipe {x} {int(y * .8)} {x} {int(y * .25)} 300")
+    wait("Lu en 3 jours, 3 h 35 de lecture")
+
+
 def replace():
     read(rule=("Passepartout", "Martin"))
     menus("Rechercher & remplacer", "Plus", "Rechercher et remplacer")
@@ -190,7 +204,7 @@ if __name__ == "__main__":
     prepare(sys.argv[1])
     SIZE = screen().size
     failed = []
-    for scene in (library, book, reading, contents, display, night, replace):
+    for scene in (library, book, reading, contents, display, night, stats, replace):
         for attempt in (1, 2):
             try:
                 scene()

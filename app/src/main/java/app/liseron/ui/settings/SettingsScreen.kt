@@ -179,7 +179,8 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit) {
             )
 
             HorizontalDivider(Modifier.padding(vertical = 20.dp))
-            Text("Liseron 1.0", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            Text("Liseron $version", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp))
         }
     }

@@ -1,8 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
+
+val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
+
+// The permanent key, never in the repository. Without it, the release APK gets the debug key: for testing only.
+val releaseKey = rootProject.file("signing/liseron.keystore")
+val releaseKeyPassword = rootProject.file("signing/keystore.pass")
 
 android {
     namespace = "app.liseron"
@@ -12,14 +20,23 @@ android {
         applicationId = "app.liseron"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersion.getProperty("versionCode").toInt()
+        versionName = appVersion.getProperty("versionName")
+    }
+
+    signingConfigs {
+        if (releaseKey.exists() && releaseKeyPassword.exists()) create("release") {
+            storeFile = releaseKey
+            storePassword = releaseKeyPassword.readText().trim()
+            keyAlias = "liseron"
+            keyPassword = storePassword
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

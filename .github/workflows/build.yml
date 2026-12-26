@@ -1,4 +1,5 @@
-# Runs the tests, builds a test APK, takes the screenshots in the real app on an emulator, and puts the website online.
+# Runs the tests, builds the APK, takes the screenshots in the real app on an emulator,
+# releases the APK when the version number (version.properties) is new, and puts the website online.
 name: Build
 on:
   push: { branches: [main] }
@@ -22,13 +23,39 @@ jobs:
     name: Build the APK
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs: { version: "${{ steps.version.outputs.version }}", signed: "${{ steps.key.outputs.signed }}" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 17, cache: gradle }
-      - run: ./gradlew --no-daemon :app:assembleDebug
+      - id: version
+        run: echo "version=$(sed -n 's/^versionName=//p' version.properties)" >> "$GITHUB_OUTPUT"
+      # Without the real key, the APK gets a temporary one: it is only for testing and is never released.
+      - name: Signing key
+        id: key
+        if: github.event_name != 'pull_request'
+        env: { KEY: "${{ secrets.SIGNING_KEY }}", PASSWORD: "${{ secrets.SIGNING_KEY_PASSWORD }}" }
+        run: |
+          if [ -z "$KEY" ] || [ -z "$PASSWORD" ]; then echo "::notice::No SIGNING_KEY and SIGNING_KEY_PASSWORD secrets: test APK only, nothing will be released."; exit 0; fi
+          mkdir -p signing
+          (umask 077; printf '%s' "$KEY" | base64 -d > signing/liseron.keystore; printf '%s' "$PASSWORD" > signing/keystore.pass)
+          echo "signed=yes" >> "$GITHUB_OUTPUT"
+      - run: ./gradlew --no-daemon :app:assembleRelease :app:assembleDebug
+      - name: Forget the key
+        if: always()
+        run: rm -rf signing
+      - run: mv app/build/outputs/apk/release/app-release.apk Liseron.apk
+      # Android refuses an update that is not signed with the same key.
+      - name: Check the signature
+        if: steps.key.outputs.signed == 'yes'
+        run: |
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs Liseron.apk \
+            | grep -q 71f691706e501df86b823a2188d0dfa1c6cf321b80f5d2aa5078dab2e7e6fae1 || { echo "::error::This is not the usual key."; exit 1; }
       - uses: actions/upload-artifact@v7
-        with: { name: Liseron, path: app/build/outputs/apk/debug/app-debug.apk, if-no-files-found: error }
+        with: { name: Liseron, path: Liseron.apk, if-no-files-found: error }
+      # The screenshots need the debug version, the only one that lets a demo library in.
+      - uses: actions/upload-artifact@v7
+        with: { name: debug, path: app/build/outputs/apk/debug/app-debug.apk, if-no-files-found: error, retention-days: 1 }
 
   pictures:
     name: Screenshots and website
@@ -38,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
-        with: { name: Liseron }
+        with: { name: debug }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-ebgaramond python3-pil > /dev/null
       # The emulator is far too slow without hardware acceleration.
       - name: Allow KVM
@@ -61,11 +88,27 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
 
+  release:
+    name: Release
+    needs: [test, build, pictures]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.signed == 'yes'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: Liseron }
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", V: "v${{ needs.build.outputs.version }}" }
+        run: |
+          if gh release view "$V" > /dev/null 2>&1; then echo "::notice::$V is already released. Raise both numbers in version.properties to release another one."; exit 0; fi
+          sha256sum Liseron.apk | tee Liseron.apk.sha256
+          gh release create "$V" Liseron.apk Liseron.apk.sha256 --target "$GITHUB_SHA" --title "Liseron ${V#v}" --generate-notes \
+            --notes "Download **Liseron.apk** on your phone (Android 8 or later) and open it. It installs over an earlier version and keeps your books, notes and settings. The app is in French."
+
   website:
     name: Website
-    needs: [test, pictures]
-    # GitHub Pages needs a public repository.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+    needs: [test, pictures, release]
+    # Also goes online when there was nothing to release, but never after a failed test or release.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.pictures.result == 'success' && needs.test.result == 'success' && needs.release.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }

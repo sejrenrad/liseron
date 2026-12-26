@@ -17,6 +17,14 @@
 - **Sélection** : barre flottante Copier | Partager | Rechercher | ⋮, couleurs + soulignement, note.
 - Notes de bas de page en bulle, retour arrière après un saut (lien, sommaire, recherche), zoom sur les images.
 
+## Statistiques
+
+Menu latéral (☰) › Statistiques : le temps de lecture de chaque jour de la semaine, avec une couleur par livre, puis le détail jour par jour et les livres terminés (« Lu en 3 jours »). Les flèches montrent les autres semaines. La fiche d'un livre indique aussi son temps de lecture.
+
+- Le temps ne compte que quand le livre est à l'écran, et s'arrête après 5 minutes sans tourner de page ni toucher l'écran.
+- Le comptage commence avec la version 1.1.0 : le nombre de jours n'est pas affiché pour les livres commencés avant.
+- Supprimer un livre supprime aussi son temps de lecture.
+
 ## Dossiers et accès aux fichiers
 
 Paramètres › Dossiers analysés : ajouter des dossiers avec le sélecteur d'Android. Le sélecteur refuse la racine

@@ -1,6 +1,7 @@
 package app.liseron.ui.reader
 
 import android.net.Uri
+import android.os.SystemClock
 import android.webkit.WebResourceResponse
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,9 +11,9 @@ import app.liseron.data.AppSettings
 import app.liseron.data.Book
 import app.liseron.data.Bookmark
 import app.liseron.data.Highlight
-import app.liseron.data.ReadStatus
 import app.liseron.data.ReaderSettings
 import app.liseron.data.ReaderTheme
+import app.liseron.data.ReadingClock
 import app.liseron.data.ReadingPosition
 import app.liseron.epub.EpubBook
 import app.liseron.epub.EpubParser
@@ -151,6 +152,7 @@ class ReaderViewModel(private val app: AppContainer, val bookId: String) : ViewM
     private var hideChromeJob: Job? = null
     private var chromeLocked = false
     private var lastTapTurn = 0L
+    private val clock = ReadingClock()
 
     init {
         viewModelScope.launch(Dispatchers.IO) { open() }
@@ -175,7 +177,8 @@ class ReaderViewModel(private val app: AppContainer, val bookId: String) : ViewM
             val chapter = pos.chapter.coerceIn(0, e.pkg.spine.size - 1)
             val target = if (pos.offset >= 0) LoadTarget("offset", offset = pos.offset) else LoadTarget("fraction", fraction = pos.fraction)
             requestLoad(chapter, target)
-            repo.update(bookId) { it.copy(lastReadAt = System.currentTimeMillis(), status = if (it.status == ReadStatus.UNREAD) ReadStatus.READING else it.status) }
+            val now = System.currentTimeMillis()
+            repo.update(bookId) { it.started(now).copy(lastReadAt = now) }
         } catch (ex: Exception) {
             _state.update { it.copy(loading = false, error = "Impossible d'ouvrir ce livre : ${ex.message}") }
         }
@@ -325,9 +328,16 @@ class ReaderViewModel(private val app: AppContainer, val bookId: String) : ViewM
 
     private fun q(s: String) = JsonPrimitive(s).toString()
 
+    // ---------------------------------------------------------------- reading time
+
+    fun onShown() = clock.start(SystemClock.elapsedRealtime())
+
+    fun onLeft() = app.stats.add(bookId, clock.stop(SystemClock.elapsedRealtime()))
+
     // ---------------------------------------------------------------- bridge messages (JS -> app)
 
     fun onMessage(type: String, data: String) {
+        app.stats.add(bookId, clock.tick(SystemClock.elapsedRealtime()))
         val o = runCatching { json.parseToJsonElement(data) as JsonObject }.getOrNull() ?: JsonObject(emptyMap())
         when (type) {
             "position" -> onPosition(o)
@@ -390,12 +400,12 @@ class ReaderViewModel(private val app: AppContainer, val bookId: String) : ViewM
             )
         }
         val finished = atEnd && chapter == weights.size - 1
+        val now = System.currentTimeMillis()
         repo.update(bookId) {
-            it.copy(
+            (if (finished) it.finished(now) else it.started(now)).copy(
                 position = ReadingPosition(chapter, start, fraction),
                 progress = if (finished) 1f else bookProgress,
-                lastReadAt = System.currentTimeMillis(),
-                status = if (finished) ReadStatus.FINISHED else if (it.status == ReadStatus.UNREAD) ReadStatus.READING else it.status,
+                lastReadAt = now,
             )
         }
     }

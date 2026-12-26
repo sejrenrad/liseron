@@ -27,6 +27,9 @@ data class Book(
     val coverFile: String? = null,
     val addedAt: Long = System.currentTimeMillis(),
     val lastReadAt: Long? = null,
+    /** First opening and end of the reading; null when unknown (books read before these were kept). */
+    val startedAt: Long? = null,
+    val finishedAt: Long? = null,
     val position: ReadingPosition = ReadingPosition(),
     val progress: Float = 0f,
     val status: ReadStatus = ReadStatus.UNREAD,
@@ -35,6 +38,12 @@ data class Book(
     val replacements: List<ReplaceRule> = emptyList(),
 ) {
     val authorLine get() = authors.joinToString(", ").ifEmpty { "Auteur inconnu" }
+
+    fun started(now: Long): Book =
+        if (status == ReadStatus.UNREAD) copy(status = ReadStatus.READING, startedAt = now, finishedAt = null) else this
+
+    fun finished(now: Long): Book =
+        if (status == ReadStatus.FINISHED) this else copy(status = ReadStatus.FINISHED, finishedAt = now)
 }
 
 @Serializable
